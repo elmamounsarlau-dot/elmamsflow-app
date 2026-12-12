@@ -125,6 +125,9 @@ h2 .ep-st { margin-left: .5rem; font-size: .75rem; letter-spacing: 0; }
 .ep-side nav a.is-on { background: var(--inverse); color: var(--on-inverse); }
 .ep-side nav a em { margin-left: auto; min-width: 20px; padding: 0 .4rem; border-radius: 999px; background: var(--orange); color: var(--navy); font: 700 .7rem/20px var(--body); text-align: center; font-style: normal; }
 .ep-side-foot { margin-top: auto; display: grid; gap: .3rem; padding: 0 .8rem; }
+/* A long menu scrolls inside the sidebar instead of pushing “Sign out” onto the last item. */
+.ep-side nav { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ep-side-foot { flex: none; padding-top: .7rem; }
 .ep-side-foot a { color: var(--muted); font-size: .84rem; }
 .ep-main { min-width: 0; }
 .ep-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1rem; padding: 18px clamp(18px, 3vw, 40px); background: color-mix(in srgb, var(--mist) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; }
