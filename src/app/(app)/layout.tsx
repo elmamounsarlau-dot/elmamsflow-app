@@ -11,6 +11,13 @@ import { themeMode } from '@/lib/theme';
 import { getNotices } from '@/lib/notifications';
 import { Bell } from '@/components/notices';
 import { clientSettingsTabs } from '@/components/settings-tabs';
+import { supabaseServer } from '@/lib/supabase/server';
+
+/** Does this client have a sourcing (production) order? False until the production database update is run. */
+async function hasProduction(orgId: string) {
+  const { count, error } = await (await supabaseServer()).from('production_orders').select('id', { count: 'exact', head: true }).eq('org_id', orgId);
+  return !error && (count ?? 0) > 0;
+}
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const ctx = await requireCtx();
@@ -20,6 +27,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     if (!shipper) items.push({ href: '/', label: 'Overview', icon: 'home' });
     if (ctx.can('orders.warehouse')) items.push({ href: '/shipping', label: 'Shipping', icon: 'shipping' });
     if (ctx.can('clients.view')) items.push({ href: '/clients', label: 'Clients', icon: 'clients' });
+    if (!shipper && (ctx.can('production.manage') || ctx.can('clients.view'))) items.push({ href: '/production', label: 'Production', icon: 'production' });
     items.push({ href: '/orders', label: 'Orders', icon: 'orders' });
     if (!shipper) items.push({ href: '/inventory', label: 'Inventory', icon: 'inventory' }, { href: '/inbounds', label: 'Stock inbounds', icon: 'inbounds' }, { href: '/transfers', label: 'Transfers', icon: 'transfers' }, { href: '/warehouses', label: 'Warehouses', icon: 'warehouses' });
     items.push({ href: '/tracking', label: 'Tracking', icon: 'tracking' });
@@ -31,9 +39,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     if (ctx.can('team.manage')) items.push({ href: '/team', label: 'Team', icon: 'team' });
     if (isOwner(ctx)) items.push({ href: '/activity', label: 'Activity', icon: 'activity' });
   } else {
-    // Client portal: 11 items at most. Notifications = the bell at the top; Company profile, Team and Stores are
-    // tabs inside Settings.
-    items.push({ href: '/', label: 'Home', icon: 'home' }, { href: '/inventory', label: 'Inventory', icon: 'inventory' }, { href: '/orders', label: 'Orders', icon: 'orders' }, { href: '/inbounds', label: 'Stock inbounds', icon: 'inbounds' });
+    // Client portal: 11 items at most (12 for clients we also source for). Notifications = the bell at the top;
+    // Company profile, Team and Stores are tabs inside Settings.
+    items.push({ href: '/', label: 'Home', icon: 'home' });
+    // Production shows only for clients with at least one sourcing order.
+    if (ctx.org && (await hasProduction(ctx.org.id))) items.push({ href: '/production', label: 'Production', icon: 'production' });
+    items.push({ href: '/inventory', label: 'Inventory', icon: 'inventory' }, { href: '/orders', label: 'Orders', icon: 'orders' }, { href: '/inbounds', label: 'Stock inbounds', icon: 'inbounds' });
     if (ctx.can('invoices.view')) items.push({ href: '/invoices', label: 'Invoices', icon: 'invoices' });
     items.push({ href: '/tracking', label: 'Tracking', icon: 'tracking' }, { href: '/reports', label: 'Monthly report', icon: 'reports' }, { href: '/rates', label: 'Shipping rates', icon: 'rates' });
     if (ctx.can('invoices.view')) items.push({ href: '/pricing', label: 'Pricing', icon: 'pricing' });

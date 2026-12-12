@@ -822,3 +822,50 @@ reset role;
 select t.ok('ship price: staff in the browser cannot overwrite it either', (select ship_price = 5.40 from public.orders where id = '0a000000-0000-0000-0000-000000000026'));
 delete from public.order_items where order_id = '0a000000-0000-0000-0000-000000000026';
 delete from public.orders where id = '0a000000-0000-0000-0000-000000000026';
+
+-- =====================================================================
+-- 0027 Production orders: clients follow their own, only the team with "Manage production orders" changes them
+-- =====================================================================
+insert into public.production_orders (id, org_id, title, quantity) values
+  ('9a000000-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', 'Protein coffee 250 g', 1000),
+  ('9b000000-0000-0000-0000-000000000001', '22222222-2222-2222-2222-222222222222', 'B private product', 500);
+select t.ok('production: references are numbered', (select ref like 'PO-%' from public.production_orders where id = '9a000000-0000-0000-0000-000000000001'));
+select t.raises('production: an inbound of another client cannot be linked',
+  $q$update public.production_orders set inbound_id = '1c000000-0000-0000-0000-000000000001' where id = '9b000000-0000-0000-0000-000000000001'$q$);
+select t.raises('production: an unknown stage is refused',
+  $q$update public.production_orders set stage = 'teleported' where id = '9a000000-0000-0000-0000-000000000001'$q$);
+select t.raises('production: a link must be https',
+  $q$insert into public.production_updates (production_id, stage, body, link) values ('9a000000-0000-0000-0000-000000000001', 'spec', 'x', 'javascript:alert(1)')$q$);
+set role authenticated;
+select t.login('00000000-0000-0000-0000-0000000000a1');
+select t.ok('production: the owner sees every production order', (select count(*) = 2 from public.production_orders));
+select t.works('production: the owner moves an order to samples',
+  $q$update public.production_orders set stage = 'samples', inbound_id = '1c000000-0000-0000-0000-000000000001' where id = '9a000000-0000-0000-0000-000000000001'$q$);
+select t.works('production: the owner posts an update',
+  $q$insert into public.production_updates (production_id, stage, body, link) values ('9a000000-0000-0000-0000-000000000001', 'samples', 'Samples are ready', 'https://drive.example.com/x')$q$);
+select t.login('00000000-0000-0000-0000-0000000000a2');
+select t.works('production: a manager can change an order',
+  $q$update public.production_orders set ready_by = '2027-01-20' where id = '9a000000-0000-0000-0000-000000000001'$q$);
+select t.login('00000000-0000-0000-0000-0000000000a3');
+select t.denied('production: the warehouse cannot change an order',
+  $q$update public.production_orders set stage = 'qc' where id = '9a000000-0000-0000-0000-000000000001'$q$);
+select t.denied('production: the warehouse cannot post an update',
+  $q$insert into public.production_updates (production_id, stage, body) values ('9a000000-0000-0000-0000-000000000001', 'qc', 'x')$q$);
+select t.login('00000000-0000-0000-0000-0000000000b1');
+select t.ok('production: a client sees only its own production orders', (select count(*) = 1 from public.production_orders));
+select t.ok('production: a client sees the updates on its order', (select count(*) = 1 from public.production_updates));
+select t.denied('production: a client cannot change the stage',
+  $q$update public.production_orders set stage = 'received' where id = '9a000000-0000-0000-0000-000000000001'$q$);
+select t.denied('production: a client cannot post an update',
+  $q$insert into public.production_updates (production_id, stage, body) values ('9a000000-0000-0000-0000-000000000001', 'qc', 'x')$q$);
+select t.denied('production: a client cannot create a production order',
+  $q$insert into public.production_orders (org_id, title) values ('11111111-1111-1111-1111-111111111111', 'x')$q$);
+select t.denied('production: a client cannot add a file record',
+  $q$insert into public.production_files (production_id, path, name, type, size) values ('9a000000-0000-0000-0000-000000000001', 'x', 'x', 'application/pdf', 1)$q$);
+select t.login('00000000-0000-0000-0000-0000000000c1');
+select t.ok('production: client B never sees client A production', (select count(*) = 1 from public.production_orders where org_id = '22222222-2222-2222-2222-222222222222') and (select count(*) = 0 from public.production_updates));
+select t.login('00000000-0000-0000-0000-0000000000a1');
+select t.denied('production: not even the owner deletes an order (cancel instead)',
+  $q$delete from public.production_orders$q$);
+reset role;
+select t.ok('production: the order is still there after delete attempts', (select count(*) = 2 from public.production_orders));

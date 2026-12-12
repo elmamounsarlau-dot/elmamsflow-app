@@ -205,3 +205,14 @@ select public.shipping_sheet_replace('expedited', 'general', 'Local test · prio
 select public.shipping_line_sheet_replace((select id from public.shipping_lines where key = 'express'), 'general', 'Local test · last-mile general', '2026-11-16', null, '[
   {"country":"US","transit":"5-8 work days","carrier":"USPS","w_min":0,"w_max":2,"per_kg":20.86,"per_parcel":6.13},
   {"country":"GB","transit":"3-5 work days","carrier":"Evri","w_min":0,"w_max":2,"per_kg":10.28,"per_parcel":3.99}]'::jsonb);
+
+-- Production (sourcing) orders followed by the client, with updates
+insert into public.production_orders (id, org_id, title, quantity, stage, ready_by, inbound_id, created_at) values
+  ('9a000000-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111', 'Linen cushion covers, 45 × 45 cm', 1200, 'qc', current_date + 18, '1c000000-0000-0000-0000-000000000004', now() - interval '40 days'),
+  ('9a000000-0000-0000-0000-000000000002', '11111111-1111-1111-1111-111111111111', 'Ceramic table lamp', 300, 'spec', null, null, now() - interval '2 days');
+insert into public.production_updates (production_id, stage, body, link, created_at) values
+  ('9a000000-0000-0000-0000-000000000001', 'spec', 'We’ve started your production order. Please confirm the Product Spec we sent by email.', null, now() - interval '40 days'),
+  ('9a000000-0000-0000-0000-000000000001', 'samples', 'Samples are ready in three colours. Photos are in the folder: please confirm the sand colour.', 'https://drive.example.com/samples', now() - interval '32 days'),
+  ('9a000000-0000-0000-0000-000000000001', 'production', 'Sample approved. The factory started production today; 25 days to finish.', null, now() - interval '28 days'),
+  ('9a000000-0000-0000-0000-000000000001', 'qc', 'Production is finished. We’re checking the goods against your approved sample this week.', null, now() - interval '1 day'),
+  ('9a000000-0000-0000-0000-000000000002', 'spec', 'We’ve started your production order for the ceramic lamp.', null, now() - interval '2 days');

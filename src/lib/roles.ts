@@ -14,6 +14,7 @@ export type Perm =
   | 'stock.adjust'
   | 'inbounds.create'
   | 'inbounds.receive'
+  | 'production.manage'
   | 'support.reply'
   | 'activity.view'
   | 'invoices.view'
@@ -31,6 +32,7 @@ export const PERMS: { key: Perm; label: string; staffOnly?: boolean }[] = [
   { key: 'products.edit', label: 'Add and edit products' },
   { key: 'inbounds.create', label: 'Announce stock inbounds' },
   { key: 'inbounds.receive', label: 'Receive inbounds at the warehouse', staffOnly: true },
+  { key: 'production.manage', label: 'Manage production orders (sourcing)', staffOnly: true },
   { key: 'stock.adjust', label: 'Correct stock, quarantine, import counts', staffOnly: true },
   { key: 'support.reply', label: 'Support tickets' },
   { key: 'activity.view', label: 'Activity log' },
