@@ -22,6 +22,27 @@ export const INBOUND_STATUS: Record<string, [string, string]> = {
   received: ['Available', 'ok'],
 };
 
+/** A sourcing order's stages, in order. The last one means the goods are in our warehouse. */
+export const PRODUCTION_STAGE: Record<string, [string, string]> = {
+  spec: ['Product spec', 'mute'],
+  samples: ['Samples', 'pk'],
+  production: ['In production', 'go'],
+  qc: ['Quality check', 'warn'],
+  shipping: ['Shipping to warehouse', 'go'],
+  received: ['In our warehouse', 'ok'],
+};
+export const PRODUCTION_STAGES = Object.keys(PRODUCTION_STAGE);
+
+/** What each stage means, in plain words, for the client. */
+export const PRODUCTION_STAGE_HELP: Record<string, string> = {
+  spec: 'We’re confirming every detail of your product with you and the factory.',
+  samples: 'The factory is making samples for your approval.',
+  production: 'Your order is being produced.',
+  qc: 'We’re checking your goods against the approved sample before they leave the factory.',
+  shipping: 'Your goods are on their way to our warehouse.',
+  received: 'Your goods are in our warehouse.',
+};
+
 export const TICKET_STATUS: Record<string, [string, string]> = {
   open: ['Waiting for reply', 'warn'],
   answered: ['Answered', 'ok'],

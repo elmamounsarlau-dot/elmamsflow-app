@@ -46,6 +46,16 @@ Read this first in every session. It replaces the long chat history this project
   prepare a custom-distribution app per client store and send the client the install link.
 - Thrive on Five (WooCommerce, code TOF): subscriptions are kits of WC-1843 (90-day = 3 boxes).
 
+### Production (sourcing orders, migration 0027)
+
+- **Production** = a client's sourcing order followed stage by stage: Product spec → Samples → In production →
+  Quality check → Shipping to warehouse → In our warehouse. Tables `production_orders`, `production_updates`,
+  `production_files` (private bucket `production`, photos + PDFs, 8 MB). Code: `src/app/(app)/production/`.
+- Only staff with **Manage production orders** (`production.manage`; owner, manager) create orders, post updates
+  (moving the stage), add a video/folder link (https only), link the stock inbound, cancel. Orders are never deleted.
+- Clients see their own orders read only; the **Production** menu item appears only for clients with at least one
+  production order. No prices here: money stays in invoices.
+
 ### Wallet / billing
 
 - Clients are **prepaid** (top-ups confirmed by staff) or **invoice**. Orders wait "Top up needed" without balance.

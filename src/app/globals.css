@@ -125,6 +125,9 @@ h2 .ep-st { margin-left: .5rem; font-size: .75rem; letter-spacing: 0; }
 .ep-side nav a.is-on { background: var(--inverse); color: var(--on-inverse); }
 .ep-side nav a em { margin-left: auto; min-width: 20px; padding: 0 .4rem; border-radius: 999px; background: var(--orange); color: var(--navy); font: 700 .7rem/20px var(--body); text-align: center; font-style: normal; }
 .ep-side-foot { margin-top: auto; display: grid; gap: .3rem; padding: 0 .8rem; }
+/* A long menu scrolls inside the sidebar instead of pushing “Sign out” onto the last item. */
+.ep-side nav { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ep-side-foot { flex: none; padding-top: .7rem; }
 .ep-side-foot a { color: var(--muted); font-size: .84rem; }
 .ep-main { min-width: 0; }
 .ep-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1rem; padding: 18px clamp(18px, 3vw, 40px); background: color-mix(in srgb, var(--mist) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; }
@@ -607,6 +610,15 @@ a.ep-sum-card:hover { border-color: var(--line-hover); transform: translateY(-1p
 .ep-timeline b { font-size: .88rem; color: var(--navy); }
 .ep-timeline li:not(.done):not(.now) b { color: var(--muted); font-weight: 500; }
 .ep-timeline small { font-size: .74rem; }
+.ep-timeline--6 { grid-template-columns: repeat(6, 1fr); }
+/* Production updates: newest first, one line on the left joining them. */
+.ep-feed { display: grid; gap: 1.1rem; }
+.ep-feed-item { border-left: 2px solid var(--line-strong); padding: .1rem 0 .1rem 1rem; }
+.ep-feed-item header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.ep-feed-item header small { color: var(--muted); }
+.ep-feed-item > p { white-space: pre-wrap; color: var(--navy); font-size: .92rem; margin-top: .4rem !important; }
+.ep-feed-item .ep-att { margin-top: .6rem; }
+.ep-feed-item form { margin-top: .4rem; }
 .ep-grid2--wide { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 .ep-dl { display: grid; grid-template-columns: 150px 1fr; gap: .55rem 1rem; margin: .9rem 0 0; font-size: .9rem; }
 .ep-dl dt { color: var(--muted); }
@@ -709,7 +721,7 @@ a.ep-sum-card:hover { border-color: var(--line-hover); transform: translateY(-1p
 }
 @media (max-width: 720px) {
 	.ep-home-kpis, .ep-sum, .ep-sum--5, .ep-best, .ep-issues { grid-template-columns: minmax(0, 1fr); }
-	.ep-timeline { grid-template-columns: 1fr; gap: .8rem; }
+	.ep-timeline, .ep-timeline.ep-timeline--6 { grid-template-columns: 1fr; gap: .8rem; }
 	.ep-timeline li { padding: 0 0 0 1.6rem; }
 	.ep-timeline li::before { display: none; }
 	.ep-dl { grid-template-columns: 1fr; gap: .1rem; }
