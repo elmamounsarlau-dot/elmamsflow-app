@@ -56,6 +56,14 @@ Read this first in every session. It replaces the long chat history this project
 - Clients see their own orders read only; the **Production** menu item appears only for clients with at least one
   production order. No prices here: money stays in invoices.
 
+### Brand Roadmap funnel (migration 0028)
+
+- Lead magnet on elmamsflow.com/brand-roadmap (WordPress Custom HTML block = `docs/roadmap/wordpress-snippet.html`)
+  posting to `/api/roadmap`. Leads in `roadmap_leads` (server writes only; owner/manager read). Stage worked out on
+  the server (`src/lib/roadmap/logic.ts`), personalised PDF via pdf-lib (`pdf.ts`), emails via Resend (`email.ts`).
+  No WhatsApp API: the team alert has a wa.me link Yasser sends from his phone. Setup: `docs/operations.md`.
+- Never show a made-up number of roadmaps: the count comes from the table.
+
 ### Wallet / billing
 
 - Clients are **prepaid** (top-ups confirmed by staff) or **invoice**. Orders wait "Top up needed" without balance.

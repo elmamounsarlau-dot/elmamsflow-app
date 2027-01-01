@@ -408,3 +408,43 @@ test('shipping workbook: an .xlsx with real dates, number cells and a Japan tabl
   assert.equal(tabs[1].parsed.rows[0].carrier, 'Evri');
   assert.equal(tabs[1].parsed.rows[1].step_kg, 0.5);
 });
+
+test('brand roadmap: stage comes from the answers, never from the browser', async () => {
+  const { stageOf } = await import('../src/lib/roadmap/logic');
+  assert.equal(stageOf({ where_now: 'idea', orders_per_day: null }), 0);
+  assert.equal(stageOf({ where_now: 'factory', orders_per_day: null }), 1);
+  assert.equal(stageOf({ where_now: 'production', orders_per_day: null }), 2);
+  assert.equal(stageOf({ where_now: 'selling', orders_per_day: '5-20' }), 3);
+  assert.equal(stageOf({ where_now: 'selling', orders_per_day: '20-50' }), 4);
+  assert.equal(stageOf({ where_now: 'selling', orders_per_day: '100-500' }), 5);
+  assert.equal(stageOf({ where_now: 'selling', orders_per_day: '500+' }), 6);
+});
+
+test('brand roadmap: answers are checked and cleaned; unknown values are refused', async () => {
+  const { parseLead, isHot } = await import('../src/lib/roadmap/logic');
+  const ok = { first: ' Lina ', last: 'Hartley', brand: 'Glowlab', product: 'Serum', where: 'selling', orders: '5-20', made: 'agent', shipping: 'dropship',
+    markets: ['United Kingdom', 'Mars'], frustration: 'Ran out of stock in November', budget: '5-15k', email: 'LINA@Example.com', whatsapp: '+44 7700 900123', optin: true };
+  const r = parseLead(ok);
+  assert.ok('lead' in r);
+  if ('lead' in r) {
+    assert.equal(r.lead.first_name, 'Lina');
+    assert.equal(r.lead.email, 'lina@example.com');
+    assert.deepEqual(r.lead.markets, ['United Kingdom']);
+    assert.equal(isHot(r.lead, 3), true);
+    assert.equal(isHot({ ...r.lead, budget: 'unsure' }, 3), false);
+    assert.equal(isHot(r.lead, 0), false);
+  }
+  assert.ok('error' in parseLead({ ...ok, last: '' }));
+  assert.ok('error' in parseLead({ ...ok, orders: 'lots' }));
+  assert.ok('error' in parseLead({ ...ok, email: 'nope' }));
+  assert.ok('error' in parseLead({ ...ok, where: 'hacked' }));
+  const idea = parseLead({ ...ok, where: 'idea', orders: '500+' });
+  assert.ok('lead' in idea && idea.lead.orders_per_day === null, 'orders a day is dropped unless already selling');
+});
+
+test('brand roadmap: WhatsApp link digits and message', async () => {
+  const { waDigits, waMessage } = await import('../src/lib/roadmap/logic');
+  assert.equal(waDigits('+44 7700 900123'), '447700900123');
+  assert.equal(waDigits('0044 7700 900123'), '447700900123');
+  assert.match(waMessage({ first_name: 'Lina', frustration: 'x'.repeat(300) }, 3), /^Hi Lina, .*Stage 3 .*…"/);
+});

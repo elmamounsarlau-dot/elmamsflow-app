@@ -13,10 +13,12 @@
     "test:stack": "tsc -p tests && node --conditions=react-server -r ./tests/paths.cjs --test-concurrency=1 --test .test-build/tests/store-sync.test.js .test-build/tests/bridge-loop.test.js .test-build/tests/shopify-install.test.js .test-build/tests/shipping-rates.test.js"
   },
   "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.118.0",
     "exceljs": "^4.4.0",
     "next": "15.5.28",
+    "pdf-lib": "^1.17.1",
     "react": "19.1.10",
     "react-dom": "19.1.10",
     "server-only": "0.0.1"

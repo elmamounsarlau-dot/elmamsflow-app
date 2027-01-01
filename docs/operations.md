@@ -135,3 +135,38 @@ Per client store, in **your** Shopify Dev Dashboard (Stores → Connect Shopify 
 5. Paste Client ID, Client secret and the link in Elmamsflow, save, send the link.
 
 The client clicks Install: `/api/shopify/install` checks Shopify's signature and asks for the permissions; `/api/shopify/callback` checks the signature and the one-time state, saves the store's token (encrypted), registers the order webhooks and imports the products. The table `shopify_installs` is readable by the server only (it holds the app secrets).
+
+## Brand Roadmap funnel (elmamsflow.com/brand-roadmap)
+
+The free roadmap form lives on the WordPress site; the app receives the answers and does the rest.
+
+**How it works:** the visitor answers 11 questions → `POST https://app.elmamsflow.com/api/roadmap` → the server
+checks the answers, works out the stage (0–6) and the hot-lead flag itself, saves the lead in `roadmap_leads`,
+writes the lead's name, markets, date and situation onto page 1 of that stage's PDF (`src/lib/roadmap/assets/`),
+emails it (Resend) and emails the team an alert with a one-tap WhatsApp message. "Send me the next stage" (thank-you
+page or the link in the email) sends the next stage's PDF once. The count above the form comes from
+`GET /api/roadmap` (real number only; the "500+" line shows only from 500 real roadmaps).
+
+**Set up (once):**
+
+1. Supabase → SQL Editor → run `supabase/migrations/0028_roadmap_leads.sql`.
+2. Resend → add the domain `elmamsflow.com` (or `mail.elmamsflow.com`), add the DNS records it shows in
+   Hostinger → Domains → DNS, wait for *Verified*, create an API key with *Sending access*.
+3. Vercel → elmamsflow-app → Settings → Environment Variables (Production), then redeploy:
+
+| Key | Value |
+| --- | --- |
+| `RESEND_API_KEY` | the Resend key (mark Sensitive) |
+| `ROADMAP_FROM` | `Yasser at Elmamsflow <roadmap@elmamsflow.com>` |
+| `ROADMAP_REPLY_TO` | the address where replies should land |
+| `ROADMAP_ALERT_TO` | who gets the new-lead alerts (comma-separated) |
+| `ROADMAP_SECRET` | a random value (`openssl rand -base64 32`), signs the "next stage" links (Sensitive) |
+| `ROADMAP_BOOKING_URL` | Calendly / Cal.com link |
+| `ROADMAP_VIDEO_URL` | "Watch this first" video (optional, until the video exists) |
+| `ROADMAP_ALLOWED_ORIGINS` | extra sites allowed to post the form (optional; elmamsflow.com is built in) |
+
+4. WordPress → new page `/brand-roadmap` → one **Custom HTML** block → paste `docs/roadmap/wordpress-snippet.html`
+   (put the booking link in `bookingUrl`). Use a full-width / blank page template.
+
+**Regenerating the PDFs:** the 7 templates and `boxes.json` (where the personal text goes) are built from the stage
+guides by `make_templates.py` (outside this repo). Replace all 8 files together, never one alone.
