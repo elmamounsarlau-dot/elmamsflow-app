@@ -869,3 +869,30 @@ select t.denied('production: not even the owner deletes an order (cancel instead
   $q$delete from public.production_orders$q$);
 reset role;
 select t.ok('production: the order is still there after delete attempts', (select count(*) = 2 from public.production_orders));
+
+-- 0028 Brand Roadmap leads: written by the server only, read by the team that manages clients
+reset role;
+insert into public.roadmap_leads (id, first_name, last_name, email, whatsapp, brand, product, where_now, orders_per_day, made, shipping, markets, frustration, budget, stage, hot) values
+  ('7a000000-0000-0000-0000-000000000001', 'Lina', 'Hartley', 'lina@example.com', '+447700900123', 'Glowlab', 'Serum', 'selling', '5-20', 'agent', 'dropship', '{United Kingdom}', 'Ran out of stock', '5-15k', 3, true);
+select t.raises('roadmap: orders a day only when already selling',
+  $q$insert into public.roadmap_leads (first_name, last_name, email, whatsapp, brand, product, where_now, orders_per_day, made, shipping, frustration, budget, stage) values ('A', 'B', 'a@b.co', '+441234567', 'X', 'Y', 'idea', '5-20', 'none', 'none', 'z', 'unsure', 0)$q$);
+select t.raises('roadmap: a broken email is refused',
+  $q$insert into public.roadmap_leads (first_name, last_name, email, whatsapp, brand, product, where_now, made, shipping, frustration, budget, stage) values ('A', 'B', 'not-an-email', '+441234567', 'X', 'Y', 'idea', 'none', 'none', 'z', 'unsure', 0)$q$);
+set role authenticated;
+select t.login('00000000-0000-0000-0000-0000000000a1');
+select t.ok('roadmap: the owner sees leads', (select count(*) = 1 from public.roadmap_leads));
+select t.works('roadmap: the owner marks a lead contacted',
+  $q$update public.roadmap_leads set status = 'contacted' where id = '7a000000-0000-0000-0000-000000000001'$q$);
+select t.denied('roadmap: not even the owner deletes a lead from the app', $q$delete from public.roadmap_leads$q$);
+select t.login('00000000-0000-0000-0000-0000000000a2');
+select t.ok('roadmap: a manager sees leads', (select count(*) = 1 from public.roadmap_leads));
+select t.login('00000000-0000-0000-0000-0000000000a3');
+select t.ok('roadmap: the warehouse does not see leads', (select count(*) = 0 from public.roadmap_leads));
+select t.login('00000000-0000-0000-0000-0000000000b1');
+select t.ok('roadmap: a client never sees leads', (select count(*) = 0 from public.roadmap_leads));
+select t.denied('roadmap: a client cannot add a lead',
+  $q$insert into public.roadmap_leads (first_name, last_name, email, whatsapp, brand, product, where_now, made, shipping, frustration, budget, stage) values ('A', 'B', 'a@b.co', '+441234567', 'X', 'Y', 'idea', 'none', 'none', 'z', 'unsure', 0)$q$);
+select t.denied('roadmap: a client cannot change a lead',
+  $q$update public.roadmap_leads set status = 'client'$q$);
+reset role;
+select t.ok('roadmap: the lead is still there after delete attempts', (select count(*) = 1 from public.roadmap_leads));

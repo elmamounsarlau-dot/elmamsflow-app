@@ -16,8 +16,17 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
   // Shipping labels (photo or PDF) are uploaded through a server action.
   experimental: { serverActions: { bodySizeLimit: '9mb' } },
+  // The Brand Roadmap routes read the PDF templates and fonts from disk.
+  outputFileTracingIncludes: {
+    '/api/roadmap': ['./src/lib/roadmap/assets/**'],
+    '/api/roadmap/next': ['./src/lib/roadmap/assets/**'],
+  },
   async headers() {
-    return [{ source: '/:path*', headers: security }];
+    return [
+      { source: '/:path*', headers: security },
+      // Logo, stage previews and fonts used by the roadmap page on elmamsflow.com (fonts need this to load there).
+      { source: '/roadmap/:file*', headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }, { key: 'Cache-Control', value: 'public, max-age=86400' }] },
+    ];
   },
 };
 

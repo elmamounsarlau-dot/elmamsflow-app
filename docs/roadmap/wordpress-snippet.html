@@ -1,0 +1,382 @@
+<!-- Elmamsflow Brand Roadmap: paste this whole block into a WordPress "Custom HTML" block on the page /brand-roadmap -->
+<style>
+@font-face{font-family:Sora;font-weight:400;font-display:swap;src:url(https://app.elmamsflow.com/roadmap/sora-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Sora;font-weight:700;font-display:swap;src:url(https://app.elmamsflow.com/roadmap/sora-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Sora;font-weight:800;font-display:swap;src:url(https://app.elmamsflow.com/roadmap/sora-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(https://app.elmamsflow.com/roadmap/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(https://app.elmamsflow.com/roadmap/manrope-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(https://app.elmamsflow.com/roadmap/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(https://app.elmamsflow.com/roadmap/manrope-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Caveat;font-weight:700;font-display:swap;src:url(https://app.elmamsflow.com/roadmap/caveat-latin-700-normal.woff2) format('woff2')}
+/* ===== Elmamsflow Brand Roadmap page ===== */
+#emr{--navy:#0b1b34;--orange:#f7931a;--blue:#1a6fd6;--grey:#6b7280;--line:#d6dae0;font-family:Manrope,system-ui,sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
+:where(#emr) *{box-sizing:border-box;margin:0;padding:0}
+:where(#emr) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:where(#emr) input,:where(#emr) textarea{font:inherit;color:var(--navy)}
+.emr-site{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:var(--navy)}
+.emr-site img{height:22px;display:block}
+.emr-site a{font:700 13px Manrope;color:#c9d3e3;text-decoration:none}
+.emr-page{background:#fff;padding:34px 20px 60px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.emr-pill{display:inline-flex;gap:8px;align-items:center;background:#eef4fd;color:var(--blue);font:800 12.5px Manrope;letter-spacing:1px;padding:9px 18px;border-radius:30px}
+.emr-pill i{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.emr-ttl{font:800 54px/1.12 Sora;letter-spacing:-1.8px;margin:18px auto 0;max-width:1000px}.emr-ttl b{color:var(--orange);font-weight:800}
+.emr-lede{font-size:18px;color:#5e6675;line-height:1.55;margin:14px auto 0;max-width:720px}
+.emr-ill{display:block;margin:20px auto 0;width:760px;max-width:100%;height:auto}
+.emr-proof{display:flex;gap:9px;align-items:center;justify-content:center;font:700 15px Manrope;margin-top:12px}.emr-proof i{width:9px;height:9px;border-radius:50%;background:#2fbf71;flex:none}
+.emr-card{width:640px;max-width:100%;margin-top:14px;border:1.5px solid #c9d6ee;border-radius:18px;overflow:hidden;text-align:left;background:#fff;box-shadow:0 10px 30px rgba(26,111,214,.06)}
+.emr-steps{display:flex;background:#f4f7fc;border-bottom:1px dashed #c9d6ee;padding:14px 16px;gap:6px}
+.emr-steps>div{flex:1;display:flex;gap:9px;align-items:flex-start}
+.emr-steps em{font-style:normal;width:26px;height:26px;border-radius:50%;border:1.5px solid #b9c7df;color:#7f93b0;font:800 12px Manrope;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.emr-steps b{display:block;font:800 13.5px/1.25 Manrope;color:#7f93b0}.emr-steps span{display:block;font-size:12px;color:#9aa8bd;margin-top:2px}
+.emr-steps .on em{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 3px #dbe5f5}.emr-steps .on b{color:var(--navy)}.emr-steps .on span{color:#5e6675}
+.emr-steps .done em{border-color:#2fbf71;color:#2fbf71}.emr-steps .cta b{color:var(--blue)}
+.emr-body{padding:28px 30px 24px}
+.emr-k{font:800 10.5px Manrope;letter-spacing:1.6px;color:var(--blue)}
+.emr-q{font:700 24px/1.3 Sora;letter-spacing:-.5px;margin-top:6px}.emr-q b{color:var(--orange);font-weight:700}
+.emr-hint{font-size:13.5px;color:#7a8291;margin-top:6px}
+.emr-in{width:100%;background:#f4f5f7;border:1px solid var(--line);border-radius:10px;padding:15px 16px;font-size:16px;margin-top:14px;outline:none;transition:.15s}
+.emr-in:focus{background:#fff;border-color:var(--navy)}
+.emr-in.err{border-color:#e5484d;background:#fff6f6}
+.emr-row2{display:flex;gap:10px}.emr-row2 .emr-in{flex:1}
+.emr-fields{margin-top:6px}
+textarea.emr-in{height:120px;resize:vertical;line-height:1.55;font-size:15px}
+.emr-opts{display:grid;grid-template-columns:1fr;gap:9px;margin-top:20px}.emr-opts.two{grid-template-columns:1fr 1fr}
+.emr-opt{width:100%;text-align:left;border:1px solid var(--line)!important;border-radius:10px;padding:13px 15px!important;font-size:14.5px;font-weight:700;display:flex;gap:13px;align-items:center;transition:.12s;background:#fff!important}
+.emr-opt:hover{border-color:#9aa4b2!important}
+.emr-opt small{display:block;font-weight:500;color:#9aa1ad;font-size:12.5px;margin-top:1px}
+.emr-opt em{width:16px;height:16px;border-radius:50%;border:1.5px solid #c1c7cf;flex:none}
+.emr-opt.sq em{border-radius:4px}
+.emr-opt.on{border-color:var(--navy)!important;background:#fbfcfe!important;box-shadow:inset 0 0 0 .5px var(--navy)}.emr-opt.on em{border:5px solid var(--orange)}
+.emr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.emr-chip{border:1px solid var(--line)!important;border-radius:30px;padding:10px 15px!important;font-size:14px;font-weight:700;background:#fff!important}
+.emr-chip.on{border-color:var(--navy)!important;box-shadow:inset 0 0 0 .5px var(--navy);background:#fff7ee!important}
+.emr-cons{display:flex;gap:10px;font-size:12.5px;color:#7a8291;margin-top:14px;line-height:1.45;text-align:left;cursor:pointer;align-items:flex-start}
+.emr-cons input{width:16px;height:16px;accent-color:var(--navy);margin-top:1px;flex:none}
+.emr-btn{display:block;margin:24px auto 0;width:84%;background:var(--orange)!important;color:#fff!important;text-align:center;font:800 16px Manrope!important;letter-spacing:1px;padding:18px!important;border-radius:40px;box-shadow:0 8px 20px rgba(247,147,26,.25);transition:.15s;text-decoration:none}
+.emr-btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(247,147,26,.32)}
+.emr-btn:disabled{opacity:.45;transform:none;box-shadow:none;cursor:not-allowed}
+.emr-btn.navy{background:var(--navy)!important;box-shadow:0 8px 20px rgba(11,27,52,.18)}
+.emr-prev{display:block;margin:14px auto 0;font:600 14.5px Manrope}
+.emr-free{text-align:center;font:600 13.5px Manrope;margin-top:10px;color:#3a4352}
+.emr-err{color:#d23b40;font-size:12.5px;font-weight:600;margin-top:8px;min-height:1px}
+.emr-trust{display:flex;gap:18px;margin-top:30px;flex-wrap:wrap;justify-content:center}
+.emr-trust>div{width:300px;border:1px solid #e6ebf3;background:#fbfcfe;border-radius:16px;padding:20px 16px 18px}
+.emr-trust i{width:44px;height:44px;border-radius:50%;background:#eef4fd;display:flex;align-items:center;justify-content:center;margin:0 auto;font-style:normal;color:var(--blue);font-size:18px}
+.emr-trust b{display:block;font:800 16px Manrope;margin-top:12px}.emr-trust span{display:block;font-size:13.5px;color:#7a8291;margin-top:4px}
+.emr-badge{display:inline-flex;gap:7px;align-items:center;font:700 11.5px Manrope;color:var(--navy);margin-top:10px;background:#eefaf3;border-radius:20px;padding:5px 11px;white-space:nowrap}.emr-badge u{width:7px;height:7px;border-radius:50%;background:#2fbf71;display:block}
+/* building */
+.emr-build{text-align:center;padding:40px 30px 44px}
+.emr-spin{width:46px;height:46px;border-radius:50%;border:3px solid #eef0f3;border-top-color:var(--orange);margin:0 auto;animation:emrspin .8s linear infinite}
+@keyframes emrspin{to{transform:rotate(360deg)}}
+.emr-bs{display:inline-block;text-align:left;margin-top:18px}.emr-bs div{display:flex;gap:10px;font-size:14px;margin-top:9px;color:#9aa1ad;align-items:center;transition:.2s}.emr-bs div i{width:13px;height:13px;border-radius:50%;border:1.5px solid #d6dae0;flex:none}
+.emr-bs .d{color:var(--navy)}.emr-bs .d i{background:var(--navy);border-color:var(--navy)}
+/* thank you */
+.emr-st7{display:flex;gap:5px}.emr-st7 div{flex:1;text-align:center;border:1px solid #e3e6ec;border-radius:9px;padding:8px 0}.emr-st7 b{display:block;font:800 13px Manrope;color:#9aa1ad}.emr-st7 span{font-size:10.5px;color:#9aa1ad}
+.emr-st7 .on{background:var(--orange);border-color:var(--orange)}.emr-st7 .on b,.emr-st7 .on span{color:#fff}
+.emr-vid{margin-top:16px;height:240px;border-radius:14px;background:var(--navy);position:relative;background-image:radial-gradient(circle at 80% 15%,rgba(247,147,26,.38),transparent 50%);display:block;width:100%}
+.emr-vid:before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#fff}
+.emr-vid:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-left:15px solid var(--navy);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.emr-vid em{position:absolute;left:16px;top:14px;font:800 10px Manrope;letter-spacing:1.8px;color:#f5c592;font-style:normal}
+.emr-vid span{position:absolute;left:16px;bottom:13px;color:#fff;font:600 12.5px Manrope}
+.emr-mail{margin-top:10px;border:1px solid #e3e6ec;border-radius:12px;padding:11px;display:flex;gap:12px;align-items:center;text-align:left}
+.emr-mail img{width:38px;height:54px;object-fit:cover;object-position:top;border-radius:3px;border:1px solid #eef0f3}
+.emr-mail b{font-size:13.5px;display:block}.emr-mail span{font-size:12px;color:#9aa1ad}
+/* next stage preview */
+.emr-next{width:880px;max-width:100%;margin-top:34px;text-align:left}
+.emr-next h2{font:800 30px/1.2 Sora;letter-spacing:-.8px;text-align:center}.emr-next h2 b{color:var(--orange);font-weight:800}
+.emr-next>p{text-align:center;color:#5e6675;font-size:15.5px;margin-top:8px}
+.emr-nx{display:flex;gap:22px;margin-top:22px;border:1.5px solid #e6ebf3;border-radius:18px;padding:22px;background:#fbfcfe}
+.emr-peek{width:250px;flex:none;position:relative;border-radius:10px;overflow:hidden;border:1px solid #e3e6ec;background:#fff;height:330px}
+.emr-peek img{width:100%;display:block;filter:blur(3.5px);transform:scale(1.04);opacity:.85}
+.emr-peek .lk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 60%,rgba(255,255,255,.9) 100%)}
+.emr-peek .lk i{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px}
+.emr-peek .lk b{font:800 12px Manrope;letter-spacing:1px;margin-top:10px;background:#fff;padding:5px 10px;border-radius:20px;border:1px solid #e3e6ec}
+.emr-nxb{flex:1;min-width:0}
+.emr-nxb .emr-k{display:block}
+.emr-nxb h3{font:700 20px/1.3 Sora;letter-spacing:-.4px;margin-top:8px}
+.emr-lst{margin-top:14px}.emr-lst div{display:flex;gap:10px;font-size:14px;font-weight:600;padding:9px 0;border-bottom:1px solid #eef0f3;align-items:center}
+.emr-lst div i{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--orange);flex:none}
+.emr-lst div.lock{color:#a3a9b3}.emr-lst div.lock i{border-color:#d6dae0;background:#f1f2f4}
+.emr-tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.emr-tools span{font:700 12px Manrope;background:#fff;border:1px solid #e3e6ec;border-radius:20px;padding:6px 11px}
+.emr-tease{display:flex;gap:12px;align-items:center;margin-top:16px;border:1px solid #e3e6ec;border-radius:12px;padding:10px;background:#fff;width:100%;text-align:left}
+.emr-tease .tv{width:92px;height:56px;border-radius:8px;background:var(--navy);position:relative;flex:none;background-image:radial-gradient(circle at 80% 20%,rgba(247,147,26,.5),transparent 60%)}
+.emr-tease .tv:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-35%,-50%);border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.emr-tease b{font-size:13.5px;display:block}.emr-tease span{font-size:12px;color:#9aa1ad}
+.emr-unl{margin-top:16px;background:#fff7ee;border:1px solid #fbd9b3;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5}.emr-unl b{color:#c65d0a}
+.emr-ladder{display:flex;gap:10px;margin-top:14px}
+.emr-ladder div{flex:1;border:1px dashed #d6dae0;border-radius:12px;padding:12px;text-align:left;background:#fff}
+.emr-ladder b{font:800 12px Manrope;color:#9aa1ad;letter-spacing:.5px}.emr-ladder p{font-size:13px;color:#7a8291;margin-top:4px;line-height:1.4}
+.emr-ladder .me{border:1.5px solid var(--orange);background:#fff7ee}.emr-ladder .me b{color:#c65d0a}
+.emr-hide{display:none!important}
+.emr-demo{background:#fff7ee;color:#c65d0a;font:700 12px Manrope;padding:7px 12px;text-align:center;border-bottom:1px solid #fbd9b3}
+@media (max-width:720px){
+  .emr-lede{font-size:13.5px}
+  .emr-site{padding:12px 18px}.emr-site img{height:16px}
+  .emr-page{padding:20px 14px 40px}
+  .emr-pill{font-size:10px;padding:6px 12px}
+  .emr-ttl{font-size:28px;letter-spacing:-.8px;margin-top:12px}
+  .emr-lede{font-size:13.5px;margin-top:8px}
+  .emr-proof{font-size:12px;margin-top:8px}
+  .emr-card{border-radius:14px}
+  .emr-steps{padding:10px 8px;gap:3px}.emr-steps em{width:20px;height:20px;font-size:10px}.emr-steps b{font-size:10.5px}.emr-steps span{display:none}.emr-steps>div{gap:5px}
+  .emr-body{padding:16px 14px 14px}.emr-q{font-size:17px}.emr-hint{font-size:11.5px}
+  .emr-in{font-size:15px;padding:12px}.emr-row2{flex-direction:column;gap:0}
+  .emr-opts{gap:6px;margin-top:12px}.emr-opt{padding:10px 11px!important;font-size:13px}.emr-opt small{font-size:11px}
+  .emr-chip{padding:8px 12px!important;font-size:12.5px}
+  .emr-btn{width:100%;font-size:14px!important;padding:14px!important;margin-top:16px}.emr-prev{font-size:12.5px}.emr-free{font-size:11.5px}
+  .emr-trust>div{width:100%}
+  .emr-vid{height:160px}
+  .emr-st7{gap:3px}.emr-st7 div{padding:5px 0}.emr-st7 b{font-size:11px}.emr-st7 span{display:none}
+  .emr-next h2{font-size:22px}.emr-next>p{font-size:13px}
+  .emr-nx{flex-direction:column;padding:14px;gap:14px}.emr-peek{width:100%;height:190px}.emr-peek img{object-fit:cover;object-position:top;height:100%}
+  .emr-nxb h3{font-size:16.5px}.emr-lst div{font-size:13px;padding:8px 0}
+  .emr-ladder{flex-direction:column;gap:8px}
+}
+</style>
+<div id="emr">
+
+  <div class="emr-page">
+    <!-- HERO -->
+    <div id="emr-hero">
+      <span class="emr-pill"><i></i><span id="emr-pilltxt">FREE ELMAMSFLOW BRAND ROADMAP</span></span>
+      <h1 class="emr-ttl" id="emr-ttl">Find the One Thing Holding Your <b>Brand</b> Back</h1>
+      <p class="emr-lede" id="emr-lede">Get your personalised Brand Roadmap in 2 minutes. If you qualify, Yasser will walk through it with you on a free call.</p>
+      <svg class="emr-ill" id="emr-ill" viewBox="0 0 860 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="none" stroke="#0b1b34" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="52" cy="66" r="15"/><path d="M45 62 l4 2 M57 61 l-4 3 M46 73 q6 -4 12 0"/><path d="M60 52 q4 -8 10 -6 M68 58 q6 -4 10 -1"/>
+          <path d="M58 80 L92 116"/><path d="M68 92 L112 98 M76 104 L112 110"/><path d="M92 116 L70 150 L56 156 M92 116 L118 148 L134 150"/><path d="M50 160 l-8 4 M128 156 l12 2"/>
+          <path d="M114 72 L178 68 L182 130 L116 134 Z"/><path d="M114 72 L130 58 L192 55 L178 68 M192 55 L196 116 L182 130"/>
+          <path d="M200 122 Q 240 116 250 122 T 320 122 T 390 122 T 460 122 T 530 122 T 600 122 T 670 122 Q 700 122 724 122"/><path d="M712 104 L740 122 L712 140"/>
+        </g>
+        <text x="146" y="96" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="14.5" fill="#0b1b34">MADE IN</text>
+        <text x="146" y="114" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="15" fill="#f7931a">CHINA</text>
+        <g id="emr-stops"></g>
+        <g id="emr-ptr"><text x="454" y="46" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="30" fill="#0b1b34">YOUR CONSTRAINT</text>
+        <path d="M454 56 Q 450 74 454 92 M446 84 L454 94 L462 84" fill="none" stroke="#0b1b34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="752" y="112" font-family="Caveat" font-weight="700" font-size="28" fill="#0b1b34">your</text>
+        <text x="752" y="142" font-family="Caveat" font-weight="700" font-size="28" fill="#f7931a">customers</text>
+      </svg>
+      <div class="emr-proof" id="emr-proof"><i></i><span id="emr-count">500+ owners have requested their roadmap</span></div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="emr-card" id="emr-card">
+      <div class="emr-steps" id="emr-steps"></div>
+      <div id="emr-slot"></div>
+      <input type="text" id="emr-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    </div>
+
+    <!-- NEXT STAGE PREVIEW (after submit) -->
+    <div class="emr-next emr-hide" id="emr-next"></div>
+
+    <!-- TRUST -->
+    <div class="emr-trust">
+      <div><i>⚡</i><b>Delivered instantly</b><span>Straight to your email and WhatsApp</span></div>
+      <div><i>◎</i><b>Made for your stage</b><span>From first idea to 500+ orders a day</span><em class="emr-badge" style="font-style:normal"><u></u>1M+ orders shipped from Guangzhou</em></div>
+      <div><i>🔒</i><b>Your info stays private</b><span>We never sell it</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+/* ============ SETTINGS: fill these in before going live ============ */
+var CONFIG = {
+  submitUrl: 'https://app.elmamsflow.com/api/roadmap',   // the Elmamsflow app receives the answers
+  bookingUrl: 'https://calendly.com/elmamounsarlau/30min',   // your Calendly / Cal.com link
+  realCount: null,          // real number of roadmaps requested so far (set by the backend). null = demo.
+  showCountFrom: 500,       // the "500+ owners" line only shows once the real count reaches this
+  assets: 'https://app.elmamsflow.com/roadmap/'   // logo, stage previews and fonts (served by the app)
+};
+/* ================================================================== */
+
+var STAGES = [
+ {n:0,name:'Idea',sub:'No product yet',con:"Your idea isn't a product yet. It's a description.",moves:['Write a one-page spec','Set a target cost per unit','Ask every factory the same questions'],tools:['Spec sheet starter','Budget before you start'],unlock:'your spec fits on one clear page, you know your target cost, and your budget covers samples and a first order'},
+ {n:1,name:'Sample',sub:'Factory and samples',con:"You're comparing suppliers you can't verify.",moves:["Check if it's a factory or a trader",'Approve one "golden sample"',"Don't pay a big deposit before sample approval"],tools:['10 questions to ask every supplier','Golden sample sign-off'],unlock:'you have one supplier you trust, a golden sample approved in writing, and a confirmed production quote'},
+ {n:2,name:'Launch',sub:'First production run',con:'Your first order carries all the risk.',moves:['Agree payment terms tied to milestones','Check goods before they leave the factory','Work back from your launch date'],tools:['Production timeline planner','Pre-shipment QC checklist'],unlock:'your first order passed QC, stock arrived when you planned, and you are taking real orders'},
+ {n:3,name:'Traction',sub:'Up to ~20 orders a day',con:'Your sales are growing faster than your supply chain.',moves:['Set a reorder point for your hero SKU','See your live stock every day','Sync tracking to your store automatically'],tools:['Reorder planner','Are you ready for a 3PL?'],unlock:'you do 20+ orders a day for 4 weeks in a row and two reorders arrive on time, matching your sample'},
+ {n:4,name:'Growth',sub:'~20–100 orders a day',con:'Your growth is limited by stock, not by demand.',moves:['Track weeks of cover per SKU','Agree a reorder rhythm with your factory','Set safety stock for best-sellers'],tools:['Weeks of cover','Stockout prevention check'],unlock:'you do 100+ orders a day for 4 weeks with no stockouts on best-sellers for 2 months'},
+ {n:5,name:'Scale',sub:'~100–500 orders a day',con:'Your business depends on one factory.',moves:['Qualify a backup factory for hero products','Write quality standards per SKU','Forecast 3 to 6 months ahead'],tools:['Backup supplier plan','Capacity check before big orders'],unlock:'you do 500+ orders a day over a full quarter and your hero products have a tested backup factory'},
+ {n:6,name:'Expand',sub:'500+ orders a day',con:"Your next growth needs a supply chain you haven't built yet.",moves:['Launch new categories like a first product','Qualify specialist factories per category','Separate DTC and wholesale fulfillment'],tools:['New product launch checklist','New market checklist'],unlock:''}
+];
+
+/* Questions. id = saved field name. */
+var Q = [
+ {id:'name',type:'name',q:"What's your <b>full name</b>?",btn:"LET'S START"},
+ {id:'brand',type:'brand',q:'What is your <b>brand</b> called?',hint:"Leave the link blank if you don't have one yet."},
+ {id:'product',type:'text',q:'What <b>product</b> do you sell, or want to sell?',hint:'One line is enough.',ph:'e.g. Vitamin C serum, one hero product'},
+ {id:'where',type:'single',q:'Where is your brand <b>right now</b>?',hint:'Pick the one that fits best.',opts:[['idea','I have an idea','No product or supplier yet'],['factory',"I'm finding a factory",'Talking to suppliers or testing samples'],['production','My first production is coming','Sample approved'],['selling',"I'm already selling",'Customers are buying']]},
+ {id:'orders',type:'single',two:true,q:'About how many <b>orders a day</b>?',hint:'An average over the last month.',opts:[['1-5','1–5'],['5-20','5–20'],['20-50','20–50'],['50-100','50–100'],['100-500','100–500'],['500+','500+']],when:function(a){return a.where==='selling'}},
+ {id:'made',type:'single',q:'Where is your product <b>made</b>?',opts:[['none','Not made yet'],['alibaba','A supplier from Alibaba'],['agent','Through a sourcing agent'],['own','My own factory contact']]},
+ {id:'shipping',type:'single',q:'How do you <b>ship</b> orders today?',opts:[['self','I pack and ship myself'],['dropship','A dropshipping agent'],['3pl','A 3PL warehouse'],['none','Not shipping yet']]},
+ {id:'markets',type:'multi',q:'Where are your <b>customers</b>?',hint:'Pick all that apply.',opts:['United Kingdom','Europe','United States','Canada','Australia','Other']},
+ {id:'frustration',type:'long',q:"What's your <b>biggest frustration</b> right now?",hint:'In your own words. This shapes your roadmap the most.',ph:'e.g. I ran out of stock last month and lost two weeks of sales.'},
+ {id:'budget',type:'single',two:true,q:"What's your budget for your <b>next production run</b>?",hint:'A rough range is fine.',opts:[['<2k','Under $2,000'],['2-5k','$2,000–5,000'],['5-15k','$5,000–15,000'],['15-50k','$15,000–50,000'],['50k+','$50,000+'],['unsure','Not sure yet']]},
+ {id:'contact',type:'contact',q:'Where should we <b>send</b> your roadmap?',btn:'GET MY ROADMAP'}
+];
+
+var A = {markets:[]}, i = 0;
+var $ = function(id){return document.getElementById(id)};
+var esc = function(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var img = function(f){return CONFIG.assets + f};
+
+/* logo paths for the preview header */
+document.querySelectorAll('#emr .emr-site img').forEach(function(el){el.src = img('logo-dark.png')});
+
+/* hand-drawn stops */
+function drawStops(on){
+  var xs=[250,318,386,454,522,590,658], g='';
+  xs.forEach(function(x,k){
+    var hl = (on==null ? k===3 : k===on);
+    if(hl){ g+='<circle cx="'+x+'" cy="122" r="21" fill="none" stroke="#f7931a" stroke-width="3.2"/><circle cx="'+x+'" cy="122" r="13" fill="#fff" stroke="#0b1b34" stroke-width="2.6"/><path d="M'+(x-5)+' 116 l3 6 M'+(x+4)+' 115 l-2 7 M'+(x-1)+' 126 l2 5" stroke="#0b1b34" stroke-width="2" stroke-linecap="round"/>'; }
+    else g+='<circle cx="'+x+'" cy="122" r="12" fill="#fff" stroke="#0b1b34" stroke-width="2.6"/>';
+    g+='<text x="'+x+'" y="160" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="21" fill="#0b1b34">'+k+'</text>';
+  });
+  $('emr-stops').innerHTML = g;
+  var k = (on==null?3:on); $('emr-ptr').setAttribute('transform','translate('+(xs[k]-454)+',0)');
+}
+drawStops();
+
+/* social proof line: real number only */
+function showCount(c){
+  var el = $('emr-count');
+  if(c === null){ return; }                     // preview: keep sketch text
+  if(c >= CONFIG.showCountFrom){ el.textContent = (Math.floor(c/100)*100) + '+ owners have requested their roadmap'; }
+  else if(c > 0){ el.textContent = 'Join ' + c + ' brand owners who got their roadmap'; }
+  else { $('emr-proof').classList.add('emr-hide'); }
+}
+if(CONFIG.submitUrl){ fetch(CONFIG.submitUrl).then(function(r){return r.json()}).then(function(d){ showCount(typeof d.count==='number'?d.count:0) }).catch(function(){ showCount(0) }); }
+else showCount(CONFIG.realCount);
+if(!CONFIG.submitUrl){ var d=document.createElement('div'); d.className='emr-demo'; d.textContent='Preview mode: answers are not sent anywhere yet'; $('emr').insertBefore(d, $('emr').firstChild); }
+
+function active(){ return Q.filter(function(q){ return !q.when || q.when(A) }); }
+
+function steps(n){
+  var it=[['Get your roadmap','Takes 2 minutes'],['Find your stage','On the next page'],['Free call with Yasser','If you qualify']];
+  $('emr-steps').innerHTML = it.map(function(s,k){
+    var cls = (k+1===n)?'on':(k+1<n?'done':(k===2?'cta':''));
+    return '<div class="'+cls+'"><em>'+(k+1<n?'✓':k+1)+'</em><div><b>'+s[0]+'</b><span>'+s[1]+'</span></div></div>';
+  }).join('');
+}
+
+function render(){
+  var list = active(), q = list[i], n = i+1, tot = list.length, h = '';
+  steps(1);
+  h += '<div class="emr-body"><span class="emr-k">QUESTION '+n+' OF '+tot+'</span><div class="emr-q">'+q.q+'</div>';
+  if(q.hint) h += '<div class="emr-hint">'+q.hint+'</div>';
+  if(q.type==='name') h += '<div class="emr-row2 emr-fields"><input class="emr-in" id="f1" placeholder="First name" autocomplete="given-name" value="'+esc(A.first)+'"><input class="emr-in" id="f2" placeholder="Last name" autocomplete="family-name" value="'+esc(A.last)+'"></div>';
+  if(q.type==='brand') h += '<div class="emr-fields"><input class="emr-in" id="f1" placeholder="Brand name" value="'+esc(A.brand)+'"><input class="emr-in" id="f2" placeholder="Website or Instagram (optional)" value="'+esc(A.link)+'"></div>';
+  if(q.type==='text') h += '<div class="emr-fields"><input class="emr-in" id="f1" placeholder="'+q.ph+'" value="'+esc(A[q.id])+'"></div>';
+  if(q.type==='long') h += '<div class="emr-fields"><textarea class="emr-in" id="f1" placeholder="'+q.ph+'">'+esc(A[q.id])+'</textarea></div>';
+  if(q.type==='single') h += '<div class="emr-opts'+(q.two?' two':'')+'">'+q.opts.map(function(o){return '<button type="button" class="emr-opt'+(A[q.id]===o[0]?' on':'')+'" data-v="'+o[0]+'"><em></em><div>'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</div></button>'}).join('')+'</div>';
+  if(q.type==='multi') h += '<div class="emr-chips">'+q.opts.map(function(o){return '<button type="button" class="emr-chip'+(A.markets.indexOf(o)>-1?' on':'')+'" data-v="'+o+'">'+o+'</button>'}).join('')+'</div>';
+  if(q.type==='contact') h += '<div class="emr-fields"><input class="emr-in" id="f1" type="email" placeholder="Email" autocomplete="email" value="'+esc(A.email)+'"><input class="emr-in" id="f2" type="tel" placeholder="WhatsApp number, with country code (+44…)" autocomplete="tel" value="'+esc(A.whatsapp)+'"></div><label class="emr-cons"><input type="checkbox" id="f3"'+(A.optin?' checked':'')+'><span>Also send me a short email when I move up a stage, with my next roadmap. Unsubscribe anytime.</span></label>';
+  h += '<div class="emr-err" id="emr-err"></div><button type="button" class="emr-btn" id="emr-go">'+(q.btn||'CONTINUE')+'</button>';
+  if(i>0) h += '<button type="button" class="emr-prev" id="emr-back">← Previous</button>';
+  h += '<div class="emr-free">Free. Takes about 2 minutes.</div></div>';
+  $('emr-slot').innerHTML = h;
+
+  document.querySelectorAll('#emr-slot .emr-opt').forEach(function(b){ b.onclick=function(){ A[q.id]=b.dataset.v; document.querySelectorAll('#emr-slot .emr-opt').forEach(function(x){x.classList.toggle('on',x===b)}); setTimeout(next,220); }; });
+  document.querySelectorAll('#emr-slot .emr-chip').forEach(function(b){ b.onclick=function(){ var v=b.dataset.v, k=A.markets.indexOf(v); if(k>-1)A.markets.splice(k,1); else A.markets.push(v); b.classList.toggle('on'); }; });
+  $('emr-go').onclick = next;
+  if($('emr-back')) $('emr-back').onclick = function(){ i--; render(); };
+  var f = $('f1'); if(f && window.innerWidth>720) f.focus();
+  $('emr-slot').onkeydown = function(e){ if(e.key==='Enter' && e.target.tagName!=='TEXTAREA'){ e.preventDefault(); next(); } };
+}
+
+function err(msg, ids){ $('emr-err').textContent = msg; (ids||[]).forEach(function(id){ $(id).classList.add('err') }); }
+
+function save(){
+  var q = active()[i], v = function(id){ return ($(id)&&$(id).value||'').trim() };
+  document.querySelectorAll('#emr-slot .emr-in').forEach(function(x){x.classList.remove('err')});
+  if(q.type==='name'){ A.first=v('f1'); A.last=v('f2'); if(!A.first||!A.last){ err('Please add your first and last name.', [!A.first?'f1':'f2']); return false; } }
+  if(q.type==='brand'){ A.brand=v('f1'); A.link=v('f2'); if(!A.brand){ err("Please add your brand name (or a working name).",['f1']); return false; } }
+  if(q.type==='text'||q.type==='long'){ A[q.id]=v('f1'); if(A[q.id].length<3){ err('Please write a few words.',['f1']); return false; } }
+  if(q.type==='single' && !A[q.id]){ err('Pick one option to continue.'); return false; }
+  if(q.type==='multi' && !A.markets.length){ err('Pick at least one.'); return false; }
+  if(q.type==='contact'){ A.email=v('f1'); A.whatsapp=v('f2'); A.optin=$('f3').checked;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email)){ err('Please check your email address.',['f1']); return false; }
+    if(A.whatsapp.replace(/\D/g,'').length<8){ err('Please add your WhatsApp number with country code.',['f2']); return false; } }
+  return true;
+}
+
+function next(){
+  if(!save()) return;
+  if(i < active().length-1){ i++; render(); if(window.innerWidth<=720 && i===1) $('emr-card').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  submit();
+}
+
+function stageOf(a){
+  if(a.where==='idea') return 0; if(a.where==='factory') return 1; if(a.where==='production') return 2;
+  return {'1-5':3,'5-20':3,'20-50':4,'50-100':4,'100-500':5,'500+':6}[a.orders];
+}
+
+var LEAD = null; // {id, key} from the server
+function submit(){
+  var s = stageOf(A), p = new URLSearchParams(location.search);
+  var payload = Object.assign({}, A, {website:$('emr-hp').value, utm_source:p.get('utm_source'), utm_medium:p.get('utm_medium'), utm_campaign:p.get('utm_campaign'), utm_content:p.get('utm_content'), page:location.href});
+  var anim = building(s), req;
+  if(CONFIG.submitUrl){
+    req = fetch(CONFIG.submitUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ return r.json().then(function(d){ if(!r.ok) throw new Error(d.error||'Something went wrong. Please try again.'); return d; }); });
+  } else { console.log('[Brand Roadmap preview] would send:', payload); req = Promise.resolve({ok:true, stage:s}); }
+  Promise.all([req, anim]).then(function(res){ var d=res[0]; LEAD = d.id ? {id:d.id, key:d.key} : null; done(typeof d.stage==='number'?d.stage:s); })
+    .catch(function(e){ i = active().length-1; render(); err(e.message || 'Something went wrong. Please try again.'); });
+}
+
+function building(s){
+  steps(2);
+  $('emr-slot').innerHTML = '<div class="emr-build"><div class="emr-spin"></div><div class="emr-q" style="margin-top:18px">Building your <b>Stage '+s+'</b> roadmap, '+esc(A.first)+'</div><div class="emr-bs" id="emr-bs"><div class="d"><i></i>Answers received</div><div><i></i>You\'re at Stage '+s+' · '+STAGES[s].name+'</div><div><i></i>Writing your roadmap</div><div><i></i>Sending it to you</div></div></div>';
+  var rows = document.querySelectorAll('#emr-bs div'), k=1;
+  return new Promise(function(res){ var t = setInterval(function(){ if(k<rows.length){ rows[k].classList.add('d'); k++; } else { clearInterval(t); res(); } }, 650); });
+}
+
+function done(s){
+  var st = STAGES[s];
+  $('emr-pilltxt').textContent = 'YOUR STAGE · STAGE '+s+' · '+st.name.toUpperCase();
+  $('emr-ttl').innerHTML = esc(A.first)+', your <b>roadmap</b> is on its way';
+  $('emr-lede').textContent = 'It will reach your email and WhatsApp in a few minutes. Start with this short video from Yasser.';
+  drawStops(s); $('emr-proof').classList.add('emr-hide');
+  steps(2);
+  var st7 = STAGES.map(function(x){ return '<div class="'+(x.n===s?'on':'')+'"><b>'+x.n+'</b><span>'+x.name+'</span></div>' }).join('');
+  $('emr-slot').innerHTML = '<div class="emr-body"><span class="emr-k">YOU\'RE AT STAGE '+s+' · '+st.name.toUpperCase()+'</span><div class="emr-q">'+esc(st.con)+'</div>'
+    +'<div class="emr-st7" style="margin-top:16px">'+st7+'</div>'
+    +'<button type="button" class="emr-vid"><em>WATCH THIS FIRST</em><span>3 min · Yasser, founder of Elmamsflow</span></button>'
+    +'<div class="emr-mail"><img src="'+img('cover-'+s+'.png')+'" alt=""><div><b>Your Brand Roadmap · Stage '+s+'</b><span>PDF · 4 pages · on its way to '+esc(A.email)+'</span></div></div>'
+    +'<a class="emr-btn" href="'+CONFIG.bookingUrl+'" target="_blank" rel="noopener">BOOK MY FREE CALL</a><div class="emr-free">Optional. We\'ll go through your roadmap together.</div></div>';
+  nextPreview(s);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function nextPreview(s){
+  var box = $('emr-next'), h;
+  if(s < 6){
+    var nx = STAGES[s+1];
+    h = '<h2>Coming next: <b>Stage '+nx.n+' · '+nx.name+'</b></h2><p>Here\'s what\'s waiting for you at the next stage. Want it now? It\'s one click.</p>'
+      +'<div class="emr-nx"><div class="emr-peek"><img src="'+img('inside-'+nx.n+'.png')+'" alt=""><div class="lk"><i>👀</i><b>SNEAK PEEK · STAGE '+nx.n+'</b></div></div>'
+      +'<div class="emr-nxb"><span class="emr-k">INSIDE THE STAGE '+nx.n+' ROADMAP</span><h3>'+esc(nx.con)+'</h3>'
+      +'<div class="emr-lst">'+nx.moves.map(function(m){return '<div><i></i>'+esc(m)+'</div>'}).join('')+'<div class="lock"><i></i>+ 9 more moves, 4 mistakes to avoid, 2 tools and a new video</div></div>'
+      +'<div class="emr-tools">'+nx.tools.map(function(t){return '<span>🧰 '+esc(t)+'</span>'}).join('')+'</div>'
+      +'<button type="button" class="emr-tease"><div class="tv"></div><div><b>Stage '+nx.n+' in 30 seconds</b><span>A quick preview from Yasser</span></div></button>'
+      +'<div class="emr-unl"><b>You\'ll need it when</b> '+esc(st(s).unlock)+'. Our tip: finish Stage '+s+' first. Reading ahead is fine, but working on both at once slows you down.</div>'
+      +'<div id="emr-ask"><button type="button" class="emr-btn navy" id="emr-sendnext" style="width:100%;margin-top:14px">SEND ME STAGE '+nx.n+' NOW</button></div></div></div>';
+    var later = STAGES.filter(function(x){return x.n>s+1});
+    if(later.length) h += '<div class="emr-ladder">'+later.map(function(x){return '<div><b>LATER · STAGE '+x.n+' · '+x.name.toUpperCase()+'</b><p>'+esc(x.con)+'</p></div>'}).join('')+'</div>';
+  } else {
+    h = '<h2>What comes <b>after Stage 6</b></h2><p>Every new product line starts its own roadmap at Stage 0: spec, factory, sample, launch.</p>'
+      +'<div class="emr-ladder"><div class="me"><b>NEW LINE · STAGE 0</b><p>'+esc(STAGES[0].con)+'</p></div><div><b>NEW LINE · STAGE 1</b><p>'+esc(STAGES[1].con)+'</p></div><div><b>NEW LINE · STAGE 2</b><p>'+esc(STAGES[2].con)+'</p></div></div>';
+  }
+  box.innerHTML = h; box.classList.remove('emr-hide');
+  var sb = $('emr-sendnext');
+  if(sb) sb.onclick = function(){
+    var ev = {event:'next_stage_requested', id:LEAD&&LEAD.id, key:LEAD&&LEAD.key};
+    if(CONFIG.submitUrl && LEAD){ fetch(CONFIG.submitUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ev)}).catch(function(){}); }
+    else { console.log('[Brand Roadmap preview] would send:', ev); }
+    $('emr-ask').innerHTML = '<div class="emr-unl" style="background:#eefaf3;border-color:#bfe8d0;margin-top:14px"><b style="color:#1f8a52">On its way.</b> Stage '+(s+1)+' will reach '+esc(A.email)+' right after your Stage '+s+' roadmap.</div>';
+  };
+}
+function st(n){ return STAGES[n]; }
+
+render();
+})();
+</script>
