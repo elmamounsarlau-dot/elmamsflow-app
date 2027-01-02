@@ -145,9 +145,18 @@ function submit(){
 
 function building(s){
   steps(2);
-  $('emr-slot').innerHTML = '<div class="emr-build"><div class="emr-spin"></div><div class="emr-q" style="margin-top:18px">Building your <b>Stage '+s+'</b> roadmap, '+esc(A.first)+'</div><div class="emr-bs" id="emr-bs"><div class="d"><i></i>Answers received</div><div><i></i>You\'re at Stage '+s+' · '+STAGES[s].name+'</div><div><i></i>Writing your roadmap</div><div><i></i>Sending it to you</div></div></div>';
-  var rows = document.querySelectorAll('#emr-bs div'), k=1;
-  return new Promise(function(res){ var t = setInterval(function(){ if(k<rows.length){ rows[k].classList.add('d'); k++; } else { clearInterval(t); res(); } }, 650); });
+  var items = ['Answers received', 'You\'re at Stage '+s+' · '+STAGES[s].name, 'Finding your main constraint', 'Picking your 12 moves for Stage '+s, 'Writing your situation onto page 1', 'Adding your 2 tools', 'Sending it to your email'];
+  $('emr-slot').innerHTML = '<div class="emr-build"><div class="emr-spin"></div><div class="emr-q" style="margin-top:18px">Building your <b>Stage '+s+'</b> roadmap, '+esc(A.first)+'</div>'
+    + '<div class="emr-bar"><i id="emr-barfill"></i></div>'
+    + '<div class="emr-bs" id="emr-bs">' + items.map(function(t, n){ return '<div' + (n === 0 ? ' class="d"' : '') + '><i></i>' + esc(t) + '</div>'; }).join('') + '</div></div>';
+  var rows = document.querySelectorAll('#emr-bs div'), k = 1, fill = $('emr-barfill');
+  fill.style.width = (100 / rows.length) + '%';
+  return new Promise(function(res){
+    var t = setInterval(function(){
+      if(k < rows.length){ rows[k].classList.add('d'); k++; fill.style.width = (k * 100 / rows.length) + '%'; }
+      else { clearInterval(t); setTimeout(res, 700); }
+    }, 1300);
+  });
 }
 
 function done(s){
